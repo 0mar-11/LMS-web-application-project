@@ -1,1 +1,48 @@
+/* EduHaven — Figma tokens · Premium Stays 1280 × 4888 */
+:root{
+  --page-w:1280px; --page-h:4888px;
 
+  --bg:#F7F7F7; --text:#1D1D1D; --accent:#FFA600; --white:#FFFFFF;
+  --card:rgba(29,29,29,.03); --faq:rgba(120,120,120,.09); --cta:rgba(29,29,29,.10);
+  --footer-bg:#FFFFFF; --footer-text:#393C42; --bar:#23262D; --copy:#CFCFCF; --line:#1D1D1D;
+  --veil:rgba(0,0,0,.58); --room-veil:rgba(0,0,0,.35);
+  --glow-a:rgba(0,0,0,.34); --glow-b:rgba(89,92,94,0);
+  --shell:#0B0B0D;
+
+  --ff-heading:'Roslindale','Playfair Display',Georgia,serif;
+  --ff-logo:'Playfair Display SC',Georgia,serif;
+  --ff-nav:'EB Garamond',Georgia,serif;
+  --ff-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ff-label:'Raleway',system-ui,sans-serif;
+
+  --ease:cubic-bezier(.22,.9,.28,1);
+  --chrome-h:64px;
+  --shadow:0 20px 50px -24px rgba(0,0,0,.55);
+  --success:#2E9E5B; --warn:#FFA600; --danger:#D93A3A; --info:#2F6FD0;
+
+  --amber:var(--accent); --amber-2:#D98C00; --amber-ink:#1D1D1D;
+  --serif:var(--ff-heading); --sans:var(--ff-body);
+  --surface:#FFFFFF; --surface-2:#EFEDE9; --bg-soft:#F1EFEB;
+  --text-2:#5A5F68; --text-3:#8A8F98; --line-2:rgba(29,29,29,.20);
+  --navy:#23262D; --navy-2:#1A1D23;
+  --glass:rgba(247,247,247,.90); --scrim:rgba(12,12,14,.55);
+  --thumb:#C9C4BB; --thumb-h:var(--accent); --track:#E7E3DC;
+  --nav-h:76px; --rad:14px; --rad-sm:10px;
+  --red:#D93A3A; --indigo:#2F6FD0; --green:#2E9E5B; --violet:#7A4FCF; --cyan:#0E8FA8;
+}
+
+/* Dark Theme frame fill measured #23262D · footer stays white in both themes */
+[data-theme="dark"]{
+  --bg:#23262D; --text:#FFFFFF; --accent:#FFA600;
+  --card:rgba(255,255,255,.07); --faq:rgba(255,255,255,.09); --cta:rgba(255,255,255,.10);
+  --footer-bg:#FFFFFF; --footer-text:#393C42; --bar:#23262D; --copy:#CFCFCF; --line:#EAEAEA;
+  --veil:rgba(0,0,0,.60); --room-veil:rgba(0,0,0,.42);
+  --glow-a:rgba(0,0,0,.40); --shell:#0E1014;
+
+  --surface:#2B2F38; --surface-2:#333844; --bg-soft:#282C34;
+  --text-2:#D6D9DE; --text-3:#9AA1AC; --line-2:rgba(234,234,234,.24);
+  --navy:#1B1E24; --navy-2:#15171C;
+  --glass:rgba(35,38,45,.92); --scrim:rgba(8,9,11,.66);
+  --thumb:#3D434E; --track:#2B2F38;
+  --shadow:0 20px 50px -24px rgba(0,0,0,.8);
+}
