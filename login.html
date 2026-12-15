@@ -1,1 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Register — EduHaven</title>
+<script>(function(){try{var t=localStorage.getItem('eduhaven:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();</script>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="login">
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="navbar" class="nav solid">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="EduHaven home"><svg class="ic logo" aria-hidden="true"><use href="#i-logo"/></svg><span>Edu<b>Haven</b></span></a>
+    <nav class="links" aria-label="Primary">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="courses.html" data-nav="courses">Courses</a>
+      <a href="index.html#about" data-nav="about">About Us</a>
+      <a href="index.html#services" data-nav="services">Services</a>
+      <a href="index.html#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nav-act">
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle light / dark theme"><svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button id="bagBtn" class="icon-btn bag" type="button" aria-label="Open my learning"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span id="bagCount" class="badge">0</span></button>
+      <span id="authSlot" class="auth-slot"></span>
+      <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-label="Open menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="auth-main">
+  <section class="auth-split">
+    <div class="auth-art grain" aria-hidden="true">
+      <div class="blob a1"></div><div class="blob a2"></div><div class="blob a3"></div>
+      <div class="art-in">
+        <p class="eyebrow light">Welcome to the haven</p>
+        <h2>Your campus,<br><em>wherever you are.</em></h2>
+        <p class="art-sub">One account unlocks every free course, your progress across devices, mentor office hours, and certificates you can actually share.</p>
+        <div class="float-card fc1"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><b>Ethical Hacking</b><span>Lab 4 completed · +40 XP</span></div></div>
+        <div class="float-card fc2"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><div><b>Certificate earned</b><span>HTML &amp; CSS from Scratch</span></div></div>
+        <div class="float-card fc3"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><div><b>Study circle</b><span>7 peers online now</span></div></div>
+        <div class="art-stats"><span><b>54k+</b>learners</span><span><b>13</b>courses</span><span><b>4.8★</b>avg rating</span></div>
+      </div>
+    </div>
+
+    <div class="auth-side">
+      <div class="auth-card" id="authCard">
+        <div class="already" id="alreadyIn" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Signed in as <b id="alreadyName"></b> — <a href="courses.html">continue to courses</a></span></div>
+        <div class="auth-tabs" role="tablist" aria-label="Authentication">
+          <button class="atab on" id="tabLogin" role="tab" aria-selected="true" type="button">Login</button>
+          <button class="atab" id="tabRegister" role="tab" aria-selected="false" type="button">Create account</button>
+          <span class="atab-ink" aria-hidden="true"></span>
+        </div>
+
+        <form id="loginForm" class="aform on" novalidate>
+          <h3>Welcome back</h3>
+          <p class="aform-sub">Pick up exactly where you left off.</p>
+          <div class="demo-hint"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>Demo account: <code>student@eduhaven.edu</code> · <code>learn1234</code></span><button class="linklike" id="demoFill" type="button">Fill it</button></div>
+          <label class="field"><span>Email</span><input id="liEmail" type="email" autocomplete="email" placeholder="you@example.com" required><small class="err" data-err="liEmail"></small></label>
+          <label class="field"><span>Password</span><span class="pass-wrap"><input id="liPass" type="password" autocomplete="current-password" placeholder="••••••••" required><button class="eye" type="button" data-eye="liPass" aria-label="Show password"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button></span><small class="err" data-err="liPass"></small></label>
+          <div class="frow"><label class="check"><input id="liRemember" type="checkbox" checked><span>Remember me</span></label><button class="linklike" id="forgot" type="button">Forgot password?</button></div>
+          <button class="btn btn-amber block lg" id="loginBtn" type="submit"><span>Login</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+          <div class="or"><span>or continue with</span></div>
+          <div class="sso">
+            <button class="btn btn-ghost half" type="button" data-sso="Google"><svg class="ic" aria-hidden="true"><use href="#i-google"/></svg>Google</button>
+            <button class="btn btn-ghost half" type="button" data-sso="GitHub"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</button>
+          </div>
+        </form>
+
+        <form id="regForm" class="aform" novalidate hidden>
+          <h3>Join the haven</h3>
+          <p class="aform-sub">Free forever. Your first lesson is tonight.</p>
+          <label class="field"><span>Full name</span><input id="rgName" type="text" autocomplete="name" placeholder="Omar Adel" required><small class="err" data-err="rgName"></small></label>
+          <label class="field"><span>Email</span><input id="rgEmail" type="email" autocomplete="email" placeholder="you@example.com" required><small class="err" data-err="rgEmail"></small></label>
+          <label class="field"><span>First track <i>(optional)</i></span><select id="rgTrack"><option value="">I’ll explore first</option></select></label>
+          <label class="field"><span>Password</span><span class="pass-wrap"><input id="rgPass" type="password" autocomplete="new-password" placeholder="8+ chars, letters & numbers" required><button class="eye" type="button" data-eye="rgPass" aria-label="Show password"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button></span><span class="meter"><i id="meterBar"></i></span><span class="meter-label" id="meterLabel">Password strength</span><small class="err" data-err="rgPass"></small></label>
+          <label class="field"><span>Confirm password</span><span class="pass-wrap"><input id="rgPass2" type="password" autocomplete="new-password" placeholder="Repeat it" required><button class="eye" type="button" data-eye="rgPass2" aria-label="Show password"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button></span><small class="err" data-err="rgPass2"></small></label>
+          <label class="check terms"><input id="rgTerms" type="checkbox"><span>I agree to the <button class="linklike" id="termsBtn" type="button">community guidelines</button></span></label>
+          <small class="err" data-err="rgTerms"></small>
+          <button class="btn btn-amber block lg" id="regBtn" type="submit"><span>Create my account</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </form>
+      </div>
+      <p class="auth-foot">Protected by common sense · Demo project, no real data leaves your browser</p>
+    </div>
+  </section>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>
 
