@@ -8,15 +8,15 @@ A university Learning Management System front-end built with **HTML, CSS and van
 
 ## 👥 Team Members
 
-| # | Name | Role / Contribution |
-|---|------|---------------------|
-| 1 | Omar Mohamed fathy  | Team Lead · Front-End Architecture & JS Logic |
-| 2 | [Member Name]       | Landing Page · Figma Implementation (HTML/CSS) |
-| 3 | [Member Name]       | Courses Page · Filters, Search & Grid Logic |
-| 4 | [Member Name]       | Course Details · Curriculum & Reviews System |
-| 5 | [Member Name]       | Login/Register · Validation & Auth Flow |
-| 6 | [Member Name]       | Styling · Dark Theme & Responsive Adjustments |
-| 7 | [Member Name]       | Documentation · Testing & README |
+| # | Name |ID| Role / Contribution |
+|---|------|------|---------------------|
+| 1 | Omar Mohamed fathy | 2406246399| Team Lead · Front-End Architecture & JS Logic |
+| 2 | [Member Name]      | | Landing Page · Figma Implementation (HTML/CSS) |
+| 3 | [Member Name]      | | Courses Page · Filters, Search & Grid Logic |
+| 4 | [Member Name]      | | Course Details · Curriculum & Reviews System |
+| 5 | [Member Name]      | | Login/Register · Validation & Auth Flow |
+| 6 | [Member Name]      | | Styling · Dark Theme & Responsive Adjustments |
+| 7 | [Member Name]      | | Documentation · Testing & README |
 
 > ⚠️ **Update the names above with your actual team members before submission.**
 
