@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Courses — EduHaven</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .manage-wrap { max-width: 1200px; margin: 100px auto 60px; padding: 0 24px; }
+    .manage-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .manage-header h1 { font-family: var(--ff-heading); font-size: 32px; color: var(--text); }
+    .manage-header .btn { font-size: 14px; padding: 10px 20px; }
+    .form-section { background: var(--surface); border: 1.5px solid var(--line-2); border-radius: 16px; padding: 28px; margin-bottom: 40px; }
+    .form-section h2 { font-family: var(--ff-heading); font-size: 22px; margin-bottom: 20px; color: var(--text); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-grid .field { margin-bottom: 0; }
+    .form-grid .field.full { grid-column: 1 / -1; }
+    .form-actions { display: flex; gap: 12px; margin-top: 20px; }
+    .table-section { background: var(--surface); border: 1.5px solid var(--line-2); border-radius: 16px; overflow: hidden; }
+    .table-header { padding: 20px 24px; border-bottom: 1px solid var(--line-2); display: flex; justify-content: space-between; align-items: center; }
+    .table-header h2 { font-family: var(--ff-heading); font-size: 22px; color: var(--text); }
+    .table-header span { font: 700 13px var(--ff-body); color: var(--text-3); }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: var(--surface-2); }
+    th { padding: 14px 20px; text-align: left; font: 800 12px var(--ff-body); color: var(--text-3); text-transform: uppercase; letter-spacing: 1px; }
+    td { padding: 16px 20px; border-top: 1px solid var(--line-2); font: 600 14px var(--ff-body); color: var(--text); }
+    td .track-badge { font-size: 11px; padding: 4px 10px; }
+    td .actions { display: flex; gap: 8px; }
+    td .actions .btn { padding: 6px 12px; font-size: 12px; }
+    .empty-state { padding: 60px 20px; text-align: center; color: var(--text-2); }
+    .empty-state .ic { width: 48px; height: 48px; color: var(--accent); margin: 0 auto 16px; }
+    .empty-state h3 { font-family: var(--ff-heading); font-size: 20px; margin-bottom: 8px; color: var(--text); }
+    @media (max-width: 768px) {
+      .form-grid { grid-template-columns: 1fr; }
+      table { font-size: 13px; }
+      th, td { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body data-page="manage">
+  <!-- Navbar -->
+  <nav id="navbar" class="nav solid">
+    <div class="wrap nav-in">
+      <a class="brand" href="index.html"><svg class="ic logo"><use href="#i-logo"/></svg><span>Edu<b>Haven</b></span></a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-act">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">
+          <svg class="ic sun"><use href="#i-sun"/></svg>
+          <svg class="ic moon"><use href="#i-moon"/></svg>
+        </button>
+        <div class="auth-slot" id="authSlot"></div>
+      </div>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </nav>
+
+  <main class="manage-wrap">
+    <div class="manage-header">
+      <h1>Manage Courses</h1>
+      <a class="btn btn-ghost" href="courses.html">← Back to catalog</a>
+    </div>
+
+    <!-- Form Section -->
+    <section class="form-section">
+      <h2 id="formTitle">Add New Course</h2>
+      <form id="courseForm">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <div class="field full">
+            <label>Course Title</label>
+            <input id="fTitle" required placeholder="e.g. Cyber Security Fundamentals">
+          </div>
+          <div class="field">
+            <label>Track</label>
+            <select id="fTrack" required>
+              <option value="cyber">Cyber Security</option>
+              <option value="web">Web Development</option>
+              <option value="data">Data Science</option>
+              <option value="ai">AI & Machine Learning</option>
+              <option value="cloud">Cloud & DevOps</option>
+              <option value="found">Programming Foundations</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Level</label>
+            <select id="fLevel" required>
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Price (EGP)</label>
+            <input id="fPrice" type="number" min="0" required placeholder="0 for free">
+          </div>
+          <div class="field">
+            <label>Hours</label>
+            <input id="fHours" type="number" min="0" placeholder="18">
+          </div>
+          <div class="field full">
+            <label>Image URL</label>
+            <input id="fImg" placeholder="https://images.unsplash.com/...">
+          </div>
+          <div class="field full">
+            <label>Short Description</label>
+            <textarea id="fDesc" rows="3" placeholder="One-line summary..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-amber" id="submitBtn">Add Course</button>
+          <button type="button" class="btn btn-ghost" id="cancelBtn" style="display:none;">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Table Section -->
+    <section class="table-section">
+      <div class="table-header">
+        <h2>All Courses</h2>
+        <span id="courseCount">0 courses</span>
+      </div>
+      <div id="tableBody">
+        <div class="empty-state">
+          <svg class="ic"><use href="#i-book"/></svg>
+          <h3>No courses yet</h3>
+          <p>Add your first course using the form above.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SVG Sprite -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 5.5c3-1.4 6-1.4 9 0v14c-3-1.4-6-1.4-9 0z"/><path d="M12 5.5c3-1.4 6-1.4 9 0v14c-3-1.4-6-1.4-9 0z"/><path d="M12 5.5v14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+  </svg>
+
+  <script src="js/main.js"></script>
+  <script src="js/manage.js"></script>
+</body>
+</html>

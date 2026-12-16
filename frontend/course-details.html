@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course — EduHaven</title>
+<script>(function(){try{var t=localStorage.getItem('eduhaven:theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();</script>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="course">
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="navbar" class="nav solid">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="EduHaven home"><svg class="ic logo" aria-hidden="true"><use href="#i-logo"/></svg><span>Edu<b>Haven</b></span></a>
+    <nav class="links" aria-label="Primary">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="courses.html" data-nav="courses" class="active">Courses</a>
+      <a href="index.html#about" data-nav="about">About Us</a>
+      <a href="index.html#services" data-nav="services">Services</a>
+      <a href="index.html#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nav-act">
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle light / dark theme"><svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button id="bagBtn" class="icon-btn bag" type="button" aria-label="Open my learning"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span id="bagCount" class="badge">0</span></button>
+      <span id="authSlot" class="auth-slot"></span>
+      <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-label="Open menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="course-hero grain" id="cHero">
+    <div class="blob b1" id="cBlob" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav class="crumbs rv" aria-label="Breadcrumb"><a href="index.html">Home</a><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg><a href="courses.html">Courses</a><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg><span id="crumbTrack">Track</span></nav>
+      <div class="ch-top rv" style="--d:.05s"><span class="track-badge" id="cTrack">Track</span><span class="level-pill" id="cLevel">Level</span></div>
+      <h1 id="cTitle" class="rv" style="--d:.1s">Course title</h1>
+      <p class="ch-sub rv" style="--d:.16s" id="cShort"></p>
+      <div class="ch-meta rv" style="--d:.22s" id="cMeta"></div>
+      <div class="ch-inst rv" style="--d:.28s" id="cInst"></div>
+    </div>
+  </section>
+
+  <div class="wrap course-layout">
+    <div class="course-main">
+      <div class="tabs rv" role="tablist" aria-label="Course sections" id="tabs">
+        <button class="tab on" role="tab" aria-selected="true" data-tab="overview" type="button">Overview</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="curriculum" type="button">Curriculum</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="instructor" type="button">Instructor</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="reviews" type="button">Reviews</button>
+        <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
+      </div>
+
+      <section class="tab-panel on" id="tab-overview" role="tabpanel">
+        <div class="learn-box rv"><h2><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>What you’ll learn</h2><ul class="learn-grid" id="learnGrid"></ul></div>
+        <div class="prose rv" id="descParas"></div>
+        <div class="req rv"><h3>Requirements</h3><ul id="reqList"></ul></div>
+      </section>
+
+      <section class="tab-panel" id="tab-curriculum" role="tabpanel" hidden>
+        <div class="curr-head"><p id="currTotals" class="curr-totals"></p><button class="btn btn-ghost sm" id="expandAll" type="button">Expand all</button></div>
+        <p class="curr-hint" id="currHint"></p>
+        <div id="currList" class="curr-list"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-instructor" role="tabpanel" hidden><div id="instCard"></div></section>
+
+      <section class="tab-panel" id="tab-reviews" role="tabpanel" hidden>
+        <div class="rev-summary">
+          <div class="rev-avg"><span class="avg-num" id="avgNum">4.8</span><span class="stars" id="avgStars"></span><span class="rev-count" id="revCount"></span></div>
+          <div class="hist" id="hist"></div>
+        </div>
+        <div class="rev-list" id="revList"></div>
+        <div class="rev-form-wrap" id="revGate"></div>
+      </section>
+    </div>
+
+    <aside class="course-aside">
+      <div class="buy-card rv" id="buyCard">
+        <button class="buy-media" id="pvOpen" type="button" aria-label="Preview this course">
+          <img id="cImg" src="" alt="">
+          <span class="play-ring"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+          <span class="pv-label">Preview this course</span>
+        </button>
+        <div class="buy-body">
+          <div class="price-row"><span class="price" id="cPrice">Free</span><span class="price-note" id="cPriceNote">Lifetime access</span></div>
+          <div class="progress-wrap" id="progWrap" hidden>
+            <svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="ring-bg" cx="36" cy="36" r="30"/><circle class="ring-fg" id="ringFg" cx="36" cy="36" r="30"/></svg>
+            <div class="prog-txt"><b id="ringPct">0%</b><span>complete</span></div>
+          </div>
+          <button class="btn btn-amber block" id="enrollBtn" type="button">Enroll now</button>
+          <button class="btn btn-dark block" id="contBtn" type="button" hidden>Continue learning<svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+          <div class="buy-row">
+            <button class="btn btn-ghost sm half" id="wishBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span>Wishlist</span></button>
+            <button class="btn btn-ghost sm half" id="shareBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg><span>Share</span></button>
+          </div>
+          <button class="linklike danger" id="unenrollBtn" type="button" hidden>Remove from my learning</button>
+          <ul class="includes">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg><span id="incHours">— hours of video</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span id="incLessons">— lessons &amp; labs</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg>Browser-based practice labs</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Private community &amp; office hours</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>Certificate of completion</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Lifetime access, learn at your pace</li>
+          </ul>
+          <p class="guarantee"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>14-day money-back guarantee on paid courses</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="related">
+    <div class="wrap"><div class="rel-head rv"><p class="eyebrow">Keep going</p><h2>More in this track</h2></div><div class="grid rel-grid" id="relGrid"></div></div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><svg class="ic logo" aria-hidden="true"><use href="#i-logo"/></svg><span>Edu<b>Haven</b></span></a>
+      <p>A learning haven by students, for students — built in Alexandria, open to everyone.</p>
+      <div class="socials">
+        <a href="#" class="round-btn sm" aria-label="Facebook"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg></a>
+        <a href="#" class="round-btn sm" aria-label="X (Twitter)"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a>
+        <a href="#" class="round-btn sm" aria-label="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg></a>
+        <a href="#" class="round-btn sm" aria-label="Instagram"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg></a>
+      </div>
+    </div>
+    <nav class="foot-col" aria-label="Explore"><h4>Explore</h4><a href="index.html">Home</a><a href="courses.html">All courses</a><a href="index.html#tracks">Tracks</a><a href="index.html#about">About us</a></nav>
+    <nav class="foot-col" aria-label="Support"><h4>Support</h4><a href="login.html">Login</a><a href="login.html#register">Create account</a><a href="index.html#faq">FAQ</a><a href="courses.html?view=saved">Wishlist</a></nav>
+    <div class="foot-col"><h4>Contact</h4>
+      <p class="foot-line"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>+20 100 246 8135</p>
+      <p class="foot-line"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>hello@eduhaven.edu</p>
+      <p class="foot-line"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Faculty of Computers &amp; Data Science, Alexandria University</p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><p>© <span id="year">2026</span> EduHaven · Web Programming Project — Fall 2026</p><p class="foot-made">Crafted with HTML, CSS &amp; vanilla JS</p></div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
