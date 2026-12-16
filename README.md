@@ -29,6 +29,8 @@ so courses and reviews are stored permanently and survive a server restart.
 No frameworks, no page builders, no ready-made back-ends.
 
 ---
+## TEST : (هنا  انا كنت ب تيستت كل حاجه في البروجكت بتاعنا )
+<img width="1117" height="347" alt="image" src="https://github.com/user-attachments/assets/e4221ceb-8d37-4989-a0aa-3e3eaea973bb" />
 
 ## 🚀 How to Run
 
