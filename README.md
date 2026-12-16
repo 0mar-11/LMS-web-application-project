@@ -10,12 +10,12 @@ so courses and reviews are stored permanently and survive a server restart.
 
 ## 👥 Team Members
 
-| # | Full Name | Student ID | Main Contribution |
-|---|-----------|------------|-------------------|
-| 1 | Omar Mohammed Fathy               | *2406246399* | Team lead · Back-end architecture, API design, Mongoose models |
-| 2 | Youseef Mahmoud gamal             | *2406249374* | Landing page · Figma implementation + API-connected testimonials |
-| 3 | Mina Rouben                       | *(ID)*       | Courses catalog · filters, search, fetch integration |
-| 4 | Noureldin mohamed hassan elshamy  | *2402245508* | Course details · curriculum, reviews, review POST form |
+| # | Full Name | Student ID | Role |Main Contribution |
+|---|-----------|------------|------|-------------------|
+| 1 | Omar Mohammed Fathy               | *2406246399* | Team Lead · Full-Stack Backend |Back-end architecture, API design, Mongoose models, advanced features (validation, search, stats, auth), seed data, README technical docs |
+| 2 | Youseef Mahmoud gamal             | *2406249374* | Frontend · Landing Page |Figma implementation (index.html + landing.css + landing.js), API-connected testimonials, dark/light theme, responsive scaling |
+| 3 | Mina Rouben                       | *(ID)*       | Frontend · Catalog + Admin |Courses page (filters, search, fetch), Manage page (full CRUD), wishlist logic |
+| 4 | Noureldin mohamed hassan elshamy  | *2402245508* | Frontend · Details + Auth |Course details (curriculum, reviews, progress), Login/Register (validation, password strength), main.js shared runtime |
 
 
 
