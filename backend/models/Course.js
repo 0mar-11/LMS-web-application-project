@@ -24,6 +24,7 @@ const instructorSchema = new mongoose.Schema({
 }, { _id: false });
 
 const courseSchema = new mongoose.Schema({
+   id:           { type: String, index: true },
   title:        { type: String, required: true },
   track:        { type: String, required: true },
   level:        { type: String, required: true },
