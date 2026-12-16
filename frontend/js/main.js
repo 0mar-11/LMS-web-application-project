@@ -36,7 +36,10 @@
     try {
       const res = await fetch(`${API}/courses`);
       if (!res.ok) throw new Error('Failed to fetch courses');
-      COURSES = await res.json();
+      const data = await res.json();
+      /* FIX: ضمان وجود id دايمًا — لو الـ schema فيه slug استخدمه، وإلا استخدم _id.
+         كده الكروت واللينكات والـ enroll مش بتطلع undefined أبدًا. */
+      COURSES = (Array.isArray(data) ? data : []).map(c => ({ ...c, id: c.id || c._id }));
       API_LOADED = true;
     } catch (e) {
       console.error('API unreachable:', e);
@@ -100,10 +103,11 @@
     S("msg", '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>');
   document.body.prepend(sprite);
 
-  /* ================= STORAGE (Phase-2 swap point) ================= */
+  /* ================= STORAGE ================= */
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(NS + k)); return v == null ? d : v; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} };
-  const state = { enroll: load("enroll", {}), wish: load("wish", []), user: load("user", null), reviews: load("reviews", {}), users: load("users", []) };
+  /* FIX: شلنا reviews من الـ state — الريفيوهات بقت في Mongo بس، مفيش نسخة محلية تتكرر */
+  const state = { enroll: load("enroll", {}), wish: load("wish", []), user: load("user", null), users: load("users", []) };
   const emit = () => document.dispatchEvent(new CustomEvent("eh:state"));
   const courseById = id => COURSES.find(c => c.id === id || c._id === id);
   const trackById = id => TRACKS.find(t => t.id === id);
@@ -192,22 +196,17 @@
     if (i > -1) e.done.splice(i, 1); else e.done.push(key);
     save("enroll", state.enroll); emit();
   }
+  /* FIX: بنبعت الـ _id (ObjectId) للسيرفر — مش الـ slug.
+     مفيش تخزين محلي، وبنرمي الخطأ للـ caller عشان التوست يطلع صح. */
   async function addReview(id, r) {
-    try {
-      const res = await fetch(`${API}/reviews`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ courseId: id, ...r })
-      });
-      if (!res.ok) throw new Error('Failed to save review');
-      const saved = await res.json();
-      (state.reviews[id] = state.reviews[id] || []).push(saved);
-      save("reviews", state.reviews);
-      emit();
-    } catch (e) {
-      console.error('Review save failed:', e);
-      toast('Could not save your review.', 'danger');
-    }
+    const c = courseById(id);
+    const res = await fetch(`${API}/reviews`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ courseId: c ? c._id : id, ...r })
+    });
+    if (!res.ok) throw new Error('Failed to save review');
+    return await res.json();
   }
 
   /* ================= COURSE CARD ================= */
@@ -468,15 +467,19 @@
       <p class="bio">${esc(m.bio || "")}</p></div>`;
 
     let courseReviews = [];
+    /* FIX: تحقق من res.ok + إن الرد array — عشان error object ما يكسرش التاب */
     async function loadReviews() {
       try {
         const res = await fetch(`${API}/reviews?courseId=${c._id || c.id}`);
-        courseReviews = await res.json();
+        if (!res.ok) throw new Error('Failed to load reviews');
+        const data = await res.json();
+        courseReviews = Array.isArray(data) ? data : [];
       } catch (e) {
         courseReviews = [];
       }
     }
-    function allReviews() { return courseReviews.concat(state.reviews[c.id] || []); }
+    /* FIX: المصدر الوحيد للعرض هو الـ API — مفيش concat مع localStorage فمفيش تكرار */
+    function allReviews() { return courseReviews; }
     function drawHist() {
       const rs = allReviews(), n = rs.length, counts = [0, 0, 0, 0, 0];
       rs.forEach(r => counts[Math.min(4, Math.max(0, Math.round(r.stars) - 1))]++);
@@ -484,7 +487,9 @@
       requestAnimationFrame(() => $$("#hist .h-bar i").forEach(i => i.style.width = i.dataset.w + "%"));
     }
     function renderReviews() {
-      const rs = allReviews(), avg = rs.reduce((s, r) => s + r.stars, 0) / rs.length;
+      const rs = allReviews();
+      /* FIX: حماية من القسمة على صفر — كورس من غير ريفيوهات يعرض 0.0 بدل NaN */
+      const avg = rs.length ? rs.reduce((s, r) => s + r.stars, 0) / rs.length : 0;
       $("#avgNum").textContent = avg.toFixed(1); $("#avgStars").innerHTML = starsHTML(avg); $("#revCount").textContent = rs.length + " reviews";
       $("#revList").innerHTML = rs.slice().reverse().map(r => `<article class="rev ${r.mine ? "mine" : ""}"><div class="rev-top"><img src="${r.avatar || avatarFallback(r.name)}" alt=""><div><b>${esc(r.name)} ${r.mine ? '<span class="mine-tag">· you</span>' : ""}</b><span class="r-date">${esc(r.date)}</span></div>${starsHTML(r.stars)}</div><p>${esc(r.text)}</p></article>`).join("");
       drawHist(); renderGate();
@@ -502,14 +507,26 @@
       pick.addEventListener("click", e => { const b = e.target.closest("[data-star]"); if (b) { pickedStars = +b.dataset.star; paint(pickedStars); } });
       pick.addEventListener("mouseover", e => { const b = e.target.closest("[data-star]"); if (b) paint(+b.dataset.star); });
       pick.addEventListener("mouseleave", () => paint(pickedStars));
-      $("#revForm").addEventListener("submit", e => {
+      /* FIX: async + await — بنستنى الحفظ يخلص، بنعيد التحميل من الداتابيز،
+         والتوست النجاح بيطلع فقط لو الحفظ نجح فعلًا */
+      $("#revForm").addEventListener("submit", async e => {
         e.preventDefault();
         const text = $("#revText").value.trim(), err = $("#revErr");
         if (!pickedStars) { err.textContent = "Pick a star rating first."; return; }
         if (text.length < 12) { err.textContent = "Give future students a little more — at least 12 characters."; return; }
         err.textContent = "";
-        addReview(c.id, { name: state.user.name, avatar: state.user.avatar || null, stars: pickedStars, text, mine: true, date: new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" }) });
-        renderReviews(); toast("Review published — thank you!", "success");
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        try {
+          await addReview(c.id, { name: state.user.name, avatar: state.user.avatar || null, stars: pickedStars, text, mine: true, date: new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" }) });
+          await loadReviews();
+          renderReviews();
+          toast("Review published — thank you!", "success");
+        } catch (ex) {
+          console.error('Review save failed:', ex);
+          toast("Could not save your review.", "danger");
+          btn.disabled = false;
+        }
       });
     }
     await loadReviews();
